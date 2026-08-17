@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Information Security · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="sec-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Information Security</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="sec-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t1" /><label>CIA triad + authenticity/non-repudiation; bank examples</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t2" /><label>SQL injection: how, impact, parameterized queries / prepared statements</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t3" /><label>Session hijacking: cookie theft, XSS, HTTPS, HttpOnly, regenerate SID</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t4" /><label>XSS vs CSRF in 5 lines each</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t5" /><label>Symmetric vs asymmetric crypto; hash vs encryption; TLS idea</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t6" /><label>Firewall, IDS/IPS, least privilege, MFA</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="sec-t7" /><label>Write SQLi + session hijack 10-marker from 2022</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>SQL injection</h5>
+        <p>Attacker puts SQL in input: <span class="formula">' OR 1=1 --</span> bypasses login or dumps tables.</p>
+        <p class="mb-0">Fix: prepared statements, input validation, least-privilege DB user, WAF, never concatenate SQL.</p>
+      </div>
+      <div class="note">
+        <h5>Session hijacking</h5>
+        <p>Steal session ID (sniff, XSS, predictable ID) and impersonate user.</p>
+        <p class="mb-0">Fix: HTTPS, Secure+HttpOnly cookies, regenerate ID after login, timeout, SameSite.</p>
+      </div>
+      <div class="note">
+        <h5>CIA</h5>
+        <p class="mb-0"><strong>C</strong>onfidentiality (encryption, access control) · <strong>I</strong>ntegrity (hash, MAC) · <strong>A</strong>vailability (redundancy, DDoS defense). Banking: card data secret, ledger not altered, ATM/CBS up.</p>
+      </div>
+      <div class="note">
+        <h5>Crypto one-liners</h5>
+        <p>Symmetric (AES): one key, fast. Asymmetric (RSA): key pair, slow, key exchange/signatures. Hash (SHA-256): one-way, integrity. TLS: handshake with public key then symmetric session key.</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="sec-mcq-done" /><label>I finished all security MCQs</label></div>
+      <div class="mcq" data-id="sec-mcq1" data-answer="c">
+        <strong>1.</strong> Best SQLi defense among these
+        <div class="opts">
+          <label data-opt="a">A. disable HTTPS</label>
+          <label data-opt="b">B. store passwords in plaintext</label>
+          <label data-opt="c">C. parameterized queries</label>
+          <label data-opt="d">D. larger fonts</label>
+        </div>
+        <div class="explain">Data never becomes SQL syntax.</div>
+      </div>
+      <div class="mcq" data-id="sec-mcq2" data-answer="a">
+        <strong>2.</strong> HttpOnly cookie flag
+        <div class="opts">
+          <label data-opt="a">A. blocks JavaScript access to the cookie</label>
+          <label data-opt="b">B. encrypts the database</label>
+          <label data-opt="c">C. stops all CSRF</label>
+          <label data-opt="d">D. replaces TLS</label>
+        </div>
+        <div class="explain">Reduces XSS cookie theft. CSRF needs SameSite/tokens.</div>
+      </div>
+      <div class="mcq" data-id="sec-mcq3" data-answer="b">
+        <strong>3.</strong> Hashing is mainly for
+        <div class="opts">
+          <label data-opt="a">A. reversible secrecy</label>
+          <label data-opt="b">B. integrity / password storage</label>
+          <label data-opt="c">C. routing</label>
+          <label data-opt="d">D. paging</label>
+        </div>
+        <div class="explain">One-way; use salted hashes for passwords.</div>
+      </div>
+      <div class="mcq" data-id="sec-mcq4" data-answer="d">
+        <strong>4.</strong> CIA “I” is
+        <div class="opts">
+          <label data-opt="a">A. Internet</label>
+          <label data-opt="b">B. Interrupt</label>
+          <label data-opt="c">C. Index</label>
+          <label data-opt="d">D. Integrity</label>
+        </div>
+        <div class="explain">Confidentiality, Integrity, Availability.</div>
+      </div>
+      <div class="mcq" data-id="sec-mcq5" data-answer="b">
+        <strong>5.</strong> AES is
+        <div class="opts">
+          <label data-opt="a">A. asymmetric</label>
+          <label data-opt="b">B. symmetric block cipher</label>
+          <label data-opt="c">C. a hash only</label>
+          <label data-opt="d">D. a routing protocol</label>
+        </div>
+        <div class="explain">Same key encrypt/decrypt.</div>
+      </div>
+      <div class="mcq" data-id="sec-mcq6" data-answer="c">
+        <strong>6.</strong> Least privilege means
+        <div class="opts">
+          <label data-opt="a">A. everyone is admin</label>
+          <label data-opt="b">B. no passwords</label>
+          <label data-opt="c">C. only the access needed for the role</label>
+          <label data-opt="d">D. open DB to internet</label>
+        </div>
+        <div class="explain">Limits blast radius of SQLi too.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="sec-w1" /><label>Problems and solutions: session hijacking and SQL injection. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>5+5: problem, how it works, 4 mitigations each.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="sec-w2" /><label>Explain CIA triad for a core banking system. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>~3 marks each + 1 mark linking controls (TLS, hashing, HA/DR).</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="sec-w3" /><label>Symmetric vs asymmetric encryption. Where is each used in HTTPS? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Speed vs key distribution. TLS: cert/public key handshake, then AES session.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="sec-w4" /><label>XSS vs CSRF: mechanism and defense. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>XSS: inject script, output encoding. CSRF: forged request, token/SameSite.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/security.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

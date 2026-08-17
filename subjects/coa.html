@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>COA &amp; Microprocessor · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="coa-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">COA &amp; Microprocessor</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="coa-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t1" /><label>CPU, ALU, registers, bus, von Neumann vs Harvard</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t2" /><label>8086: AX/BX/CX/DX, CS/DS/SS/ES, IP; real-mode physical = segment×16+offset</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t3" /><label>Addressing: immediate, register, direct, register-indirect, based, indexed</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t4" /><label>Disk: platters, surfaces, tracks, sectors; capacity numerical</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t5" /><label>Cache: hit/miss, mapping direct/associative; locality</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t6" /><label>Pipeline hazard: data, control, structural — one sentence each</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="coa-t7" /><label>Hand-solve one disk-capacity 10-marker</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>8086 addressing (2025)</h5>
+        <ul>
+          <li><strong>Immediate:</strong> operand in instruction — <span class="formula">MOV AX, 1234H</span></li>
+          <li><strong>Register:</strong> <span class="formula">MOV BX, AX</span></li>
+          <li><strong>Direct:</strong> memory address in instruction — <span class="formula">MOV AX, [2000H]</span></li>
+        </ul>
+        <p class="mb-0">Also know register-indirect <span class="formula">MOV AX, [BX]</span> and based-indexed <span class="formula">[BX+SI]</span>.</p>
+      </div>
+      <div class="note">
+        <h5>Disk capacity (2022)</h5>
+        <p>512 B/sector, 50 sectors/track, 2000 tracks/surface, 5 double-sided platters.</p>
+        <ul>
+          <li>Track = 512×50 = 25,600 B</li>
+          <li>Surface = 25,600×2000 = 51,200,000 B</li>
+          <li>Surfaces = 5×2 = 10 → disk = 512,000,000 B ≈ 512 MB (decimal) or 500,000 KB as some keys write</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h5>Physical address 8086</h5>
+        <p class="mb-0"><span class="formula">PA = (CS &lt;&lt; 4) + IP</span> = CS×16 + offset. 20-bit address bus, 1 MB.</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="coa-mcq-done" /><label>I finished all COA MCQs</label></div>
+      <div class="mcq" data-id="coa-mcq1" data-answer="b">
+        <strong>1.</strong> Immediate addressing puts data
+        <div class="opts">
+          <label data-opt="a">A. only in memory</label>
+          <label data-opt="b">B. inside the instruction</label>
+          <label data-opt="c">C. in CS only</label>
+          <label data-opt="d">D. on disk</label>
+        </div>
+        <div class="explain">MOV AX, 5</div>
+      </div>
+      <div class="mcq" data-id="coa-mcq2" data-answer="c">
+        <strong>2.</strong> 8086 can address
+        <div class="opts">
+          <label data-opt="a">A. 64 KB total</label>
+          <label data-opt="b">B. 16 MB</label>
+          <label data-opt="c">C. 1 MB</label>
+          <label data-opt="d">D. 4 GB</label>
+        </div>
+        <div class="explain">20-bit bus.</div>
+      </div>
+      <div class="mcq" data-id="coa-mcq3" data-answer="a">
+        <strong>3.</strong> A cache hit means
+        <div class="opts">
+          <label data-opt="a">A. data found in cache</label>
+          <label data-opt="b">B. page fault</label>
+          <label data-opt="c">C. disk seek</label>
+          <label data-opt="d">D. interrupt</label>
+        </div>
+        <div class="explain">Opposite of miss.</div>
+      </div>
+      <div class="mcq" data-id="coa-mcq4" data-answer="d">
+        <strong>4.</strong> Double-sided 4 platters have surfaces
+        <div class="opts">
+          <label data-opt="a">A. 4</label>
+          <label data-opt="b">B. 2</label>
+          <label data-opt="c">C. 16</label>
+          <label data-opt="d">D. 8</label>
+        </div>
+        <div class="explain">4×2=8.</div>
+      </div>
+      <div class="mcq" data-id="coa-mcq5" data-answer="b">
+        <strong>5.</strong> ALU performs
+        <div class="opts">
+          <label data-opt="a">A. only I/O</label>
+          <label data-opt="b">B. arithmetic and logic</label>
+          <label data-opt="c">C. compiling</label>
+          <label data-opt="d">D. routing packets</label>
+        </div>
+        <div class="explain">Add, AND, shift, etc.</div>
+      </div>
+      <div class="mcq" data-id="coa-mcq6" data-answer="c">
+        <strong>6.</strong> Pipeline speedup is limited by
+        <div class="opts">
+          <label data-opt="a">A. SQL</label>
+          <label data-opt="b">B. DNS</label>
+          <label data-opt="c">C. hazards and stalls</label>
+          <label data-opt="d">D. CSS</label>
+        </div>
+        <div class="explain">Ideal speedup ≈ stages, real less.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="coa-w1" /><label>Difference: direct, immediate, register addressing in 8086. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Definition + one MOV example each + one line when used.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="coa-w2" /><label>Disk 512 B sector, 50 sec/track, 2000 tracks/surface, 5 DS platters: track, surface, disk capacity. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>25600; 51.2e6; 512e6 bytes. Show multiplications.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="coa-w3" /><label>Explain cache mapping: direct vs fully associative. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Direct: one slot. Fully: any slot, more comparators. Set-associative middle. Locality why cache works.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="coa-w4" /><label>Compute 8086 physical address CS=1234H IP=0100H. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>12340H + 0100H = 12440H. Explain paragraph + calc.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/coa.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

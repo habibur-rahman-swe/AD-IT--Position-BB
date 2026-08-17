@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DBMS &amp; SQL · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="db-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">DBMS &amp; SQL</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="db-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="db-t1" /><label>Keys: super, candidate, primary, foreign, composite; entity vs referential integrity</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t2" /><label>ER: entity, relationship, 1:1 1:N M:N, weak entity, convert to tables</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t3" /><label>ACID: one banking example (fund/credit) for each letter</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t4" /><label>Normalization: 1NF 2NF 3NF BCNF — anomalies and a 3NF decomposition</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t5" /><label>SQL SELECT: WHERE vs HAVING, GROUP BY, JOIN types, COUNT vs COUNT(col)</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t6" /><label>NULL: COUNT(*), COUNT(col), DISTINCT; three-valued logic</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t7" /><label>Transaction isolation dirty/nonrepeatable/phantom; commit/rollback</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="db-t8" /><label>Write GROUP BY/HAVING query from a schema without notes</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>ACID (almost guaranteed 10 marks)</h5>
+        <ul>
+          <li><strong>Atomicity:</strong> all or nothing; debit without credit is rolled back.</li>
+          <li><strong>Consistency:</strong> constraints (balance ≥ 0, FK) hold after commit.</li>
+          <li><strong>Isolation:</strong> concurrent txns do not see dirty data.</li>
+          <li><strong>Durability:</strong> committed data survives crash (WAL/log).</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h5>COUNT trap (2022 style)</h5>
+        <p>Table t(val): 1,2,2,3,NULL,NULL,4,5</p>
+        <p><span class="formula">COUNT(val) = 6</span> (NULLs ignored)</p>
+        <p class="mb-0"><span class="formula">COUNT(DISTINCT val) = 5</span> unique non-null. <span class="formula">COUNT(*) = 8</span> rows.</p>
+      </div>
+      <div class="note">
+        <h5>HAVING query (2025 style)</h5>
+        <p>Sales(sales_id, salesman, region, sale_amount, sale_date)</p>
+<pre>SELECT region, AVG(sale_amount) AS avg_amt, COUNT(*) AS n
+FROM Sales
+GROUP BY region
+HAVING AVG(sale_amount) > 50000
+   AND COUNT(*) >= 5;</pre>
+        <p class="mb-0">WHERE filters rows before group; HAVING filters groups. Aggregates cannot sit in WHERE.</p>
+      </div>
+      <div class="note">
+        <h5>Normal forms (exam sentences)</h5>
+        <p>1NF: atomic cells. 2NF: 1NF + no partial dependency on part of composite key. 3NF: 2NF + no transitive dependency. BCNF: every determinant is a candidate key.</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="db-mcq-done" /><label>I finished all DBMS MCQs on this page</label></div>
+      <div class="mcq" data-id="db-mcq1" data-answer="b">
+        <strong>1.</strong> HAVING is applied
+        <div class="opts">
+          <label data-opt="a">A. before GROUP BY</label>
+          <label data-opt="b">B. after grouping</label>
+          <label data-opt="c">C. only on INSERT</label>
+          <label data-opt="d">D. instead of SELECT</label>
+        </div>
+        <div class="explain">Filters groups; WHERE filters rows.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq2" data-answer="c">
+        <strong>2.</strong> A foreign key references a
+        <div class="opts">
+          <label data-opt="a">A. non-unique column always</label>
+          <label data-opt="b">B. view only</label>
+          <label data-opt="c">C. primary/unique key of another (or same) table</label>
+          <label data-opt="d">D. index page</label>
+        </div>
+        <div class="explain">Referential integrity.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq3" data-answer="a">
+        <strong>3.</strong> Durability is mainly provided by
+        <div class="opts">
+          <label data-opt="a">A. logging / stable storage</label>
+          <label data-opt="b">B. GROUP BY</label>
+          <label data-opt="c">C. NULL</label>
+          <label data-opt="d">D. Cartesian product</label>
+        </div>
+        <div class="explain">Commit + log flush.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq4" data-answer="d">
+        <strong>4.</strong> COUNT(column) ignores
+        <div class="opts">
+          <label data-opt="a">A. zeros</label>
+          <label data-opt="b">B. duplicates only</label>
+          <label data-opt="c">C. strings</label>
+          <label data-opt="d">D. NULL</label>
+        </div>
+        <div class="explain">COUNT(*) counts rows including NULL columns.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq5" data-answer="b">
+        <strong>5.</strong> 3NF removes
+        <div class="opts">
+          <label data-opt="a">A. only repeating groups</label>
+          <label data-opt="b">B. transitive dependency</label>
+          <label data-opt="c">C. all redundancy always</label>
+          <label data-opt="d">D. primary keys</label>
+        </div>
+        <div class="explain">Non-prime → non-prime via another non-prime.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq6" data-answer="c">
+        <strong>6.</strong> Dirty read means reading
+        <div class="opts">
+          <label data-opt="a">A. committed data</label>
+          <label data-opt="b">B. index only</label>
+          <label data-opt="c">C. uncommitted changes of another txn</label>
+          <label data-opt="d">D. a backup</label>
+        </div>
+        <div class="explain">Isolation levels control this.</div>
+      </div>
+      <div class="mcq" data-id="db-mcq7" data-answer="a">
+        <strong>7.</strong> INNER JOIN returns
+        <div class="opts">
+          <label data-opt="a">A. matching rows only</label>
+          <label data-opt="b">B. all left rows</label>
+          <label data-opt="c">C. all right rows</label>
+          <label data-opt="d">D. Cartesian always</label>
+        </div>
+        <div class="explain">LEFT/RIGHT/FULL keep non-matches.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="db-w1" /><label>Explain ACID with a bank transfer example. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>2.5 marks each letter. Transfer Tk 1000 A→B. Crash after debit. Isolation two concurrent transfers. Durability after COMMIT.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="db-w2" /><label>Sales(...) write SQL: region, avg amount, count where avg&gt;50000 and count≥5. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>GROUP BY region HAVING AVG&gt;50000 AND COUNT(*)≥5. Mention why not WHERE.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="db-w3" /><label>COUNT(val) vs COUNT(DISTINCT val) on 1,2,2,3,NULL,NULL,4,5. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>6 and 5. Explain NULL skip and DISTINCT. Add COUNT(*) = 8.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="db-w4" /><label>Draw ER from: customer, account, branch, loan; map M:N. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Entities + relationship diamonds. Customer–Account 1:N or M:N via ownership table. Loan–Customer M:N. Convert M:N to table with two FKs.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="db-w5" /><label>Normalize a table with partial and transitive dependency to 3NF. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Show FD, 1NF rows, split partial (2NF), split transitive (3NF). List keys of each relation.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/dbms.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

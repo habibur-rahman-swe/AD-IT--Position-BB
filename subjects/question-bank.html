@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Question Bank (1000) · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="qb-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Question Bank</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this module</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="qb-" data-progress-total="1000">
+      <div class="d-flex justify-content-between small mb-1"><span>Answered in this bank</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <div class="hero p-4 mb-4">
+      <h1 class="h3 mb-2">1000 unique MCQs</h1>
+      <p class="mb-1">Separate from the subject lessons. Stems are not copied from those pages. Mix of Networks, OS, DBMS, DSA, COA, Security, Web, Digital, Programming, and Math.</p>
+      <p class="mb-0 text-secondary" id="qb-meta"></p>
+      <p class="small text-danger mb-0" id="qb-warn"></p>
+    </div>
+    <div id="qb-topics" class="d-flex flex-wrap gap-2 mb-3"></div>
+    <h2 class="h4 mb-3">MCQ <span id="qb-count" class="chip"></span></h2>
+    <div id="mcq-root"></div>
+    <div id="qb-pager" class="d-flex align-items-center justify-content-center gap-2 my-4"></div>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/banks/question-bank.js"></script>
+  <script src="../js/qb-ui.js"></script>
+</body>
+</html>

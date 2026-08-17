@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Technology · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="web-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Web Technology</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="web-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="web-t1" /><label>HTTP request/response; methods GET POST PUT DELETE; status 200 301 404 500</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="web-t2" /><label>Count HTTP requests: HTML + CSS + JS + images</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="web-t3" /><label>Web cache: browser/proxy/CDN; when cache is NOT used</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="web-t4" /><label>Cookies vs session vs localStorage (one table)</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="web-t5" /><label>SOAP vs REST; JSON vs XML</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="web-t6" /><label>HTTPS vs HTTP; cookies Secure flag</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>How HTTP works (2022)</h5>
+        <p>Client sends request (method, URL, headers, optional body) → server processes → response (status, headers, body). HTTP/1.1 often one resource per request (pipelining/keep-alive aside).</p>
+        <p class="mb-0">Page = 1 HTML + 2 images + 1 CSS + 1 JS → <strong>5 requests</strong> (classic exam count).</p>
+      </div>
+      <div class="note">
+        <h5>Caching is not for every request</h5>
+        <ul>
+          <li>First visit: cold cache</li>
+          <li>Dynamic/personalized pages</li>
+          <li>Expired TTL / Cache-Control: no-store</li>
+          <li>POST and many authenticated responses</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h5>SOAP vs REST</h5>
+        <p class="mb-0">SOAP: XML envelope, strict contract (WSDL), often over HTTP. REST: resources + HTTP verbs, JSON common, lighter. Banks still use both (legacy SOAP, newer REST APIs).</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="web-mcq-done" /><label>I finished all web MCQs</label></div>
+      <div class="mcq" data-id="web-mcq1" data-answer="c">
+        <strong>1.</strong> HTTP 404 means
+        <div class="opts">
+          <label data-opt="a">A. OK</label>
+          <label data-opt="b">B. redirect</label>
+          <label data-opt="c">C. not found</label>
+          <label data-opt="d">D. server error</label>
+        </div>
+        <div class="explain">5xx is server error; 301/302 redirect.</div>
+      </div>
+      <div class="mcq" data-id="web-mcq2" data-answer="b">
+        <strong>2.</strong> GET should be
+        <div class="opts">
+          <label data-opt="a">A. used to delete rows</label>
+          <label data-opt="b">B. safe/idempotent fetch</label>
+          <label data-opt="c">C. always encrypted by itself</label>
+          <label data-opt="d">D. a database engine</label>
+        </div>
+        <div class="explain">Use POST/PUT/PATCH/DELETE to change state.</div>
+      </div>
+      <div class="mcq" data-id="web-mcq3" data-answer="a">
+        <strong>3.</strong> REST commonly uses
+        <div class="opts">
+          <label data-opt="a">A. JSON over HTTP</label>
+          <label data-opt="b">B. SMTP only</label>
+          <label data-opt="c">C. FTP directory listing</label>
+          <label data-opt="d">D. ICMP echo</label>
+        </div>
+        <div class="explain">SOAP is XML-heavy.</div>
+      </div>
+      <div class="mcq" data-id="web-mcq4" data-answer="d">
+        <strong>4.</strong> Cache-Control: no-store means
+        <div class="opts">
+          <label data-opt="a">A. cache forever</label>
+          <label data-opt="b">B. CDN only</label>
+          <label data-opt="c">C. gzip</label>
+          <label data-opt="d">D. do not store the response</label>
+        </div>
+        <div class="explain">Used for sensitive banking pages.</div>
+      </div>
+      <div class="mcq" data-id="web-mcq5" data-answer="b">
+        <strong>5.</strong> HTTPS encrypts
+        <div class="opts">
+          <label data-opt="a">A. only the URL bar color</label>
+          <label data-opt="b">B. the HTTP traffic via TLS</label>
+          <label data-opt="c">C. the hard disk always</label>
+          <label data-opt="d">D. DNS by default always</label>
+        </div>
+        <div class="explain">DoH/DoT is separate from HTTPS page load.</div>
+      </div>
+      <div class="mcq" data-id="web-mcq6" data-answer="c">
+        <strong>6.</strong> A cookie is sent
+        <div class="opts">
+          <label data-opt="a">A. only to the database</label>
+          <label data-opt="b">B. never over HTTP</label>
+          <label data-opt="c">C. automatically to matching domain/path</label>
+          <label data-opt="d">D. only via FTP</label>
+        </div>
+        <div class="explain">Browser attaches Cookie header.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="web-w1" /><label>How HTTP works. How many requests for a given page? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Request-response. Count each resource. Mention HTTP/2 multiplexing as bonus, but classic answer is 1 per file.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="web-w2" /><label>Is web caching available for every user request? Why? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>No. First-time, dynamic, expired, no-store, POST. Then benefits: latency, origin load.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="web-w3" /><label>Compare SOAP and REST for bank APIs. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Table: contract, format, verbs, tooling, when SOAP still wins (enterprise WS-*).</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="web-w4" /><label>Cookies vs server sessions for login. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Session ID in cookie; data on server. JWT mention optional. Security flags.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/web.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

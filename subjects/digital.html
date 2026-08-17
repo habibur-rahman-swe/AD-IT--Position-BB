@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Logic &amp; TOC · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="dl-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Digital Logic &amp; TOC</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="dl-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t1" /><label>Number systems: bin/dec/hex; 2's complement subtraction</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t2" /><label>Gates: AND OR NOT NAND NOR XOR; De Morgan</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t3" /><label>K-map 4-variable: group 1,2,4,8; don't cares</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t4" /><label>Flip-flops SR JK D T; latch vs FF</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t5" /><label>DFA: states, alphabet, start, accept; construct for “every a followed by two b”</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="dl-t6" /><label>Regular vs CFL one example each; pumping idea not required in depth</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>K-map (2022): F(w,x,y,z)=Σ(0,4,5,6,12,14,15)</h5>
+        <p>Draw 4×4 (Gray code). Circle largest powers of two. Write simplified SOP. Show leftover 1s. Typical answer is a short sum of products (work it on paper until automatic).</p>
+      </div>
+      <div class="note">
+        <h5>DFA: every a followed by at least two b's</h5>
+        <p>Language over {a,b}: after each a you must see bb. States track “how many b still owed”.</p>
+        <ul>
+          <li>q0 start/accept: nothing owed</li>
+          <li>qA: just saw a (need two b)</li>
+          <li>qB: saw one b after a (need one more b)</li>
+          <li>qDead: saw a then not bb (e.g. aa or a then end)</li>
+        </ul>
+        <p class="mb-0">From q0, b-loop stay (leading b's OK). a → qA. qA --b→ qB --b→ q0. Any illegal → dead sink.</p>
+      </div>
+      <div class="note">
+        <h5>2's complement</h5>
+        <p class="mb-0">Invert bits, add 1. Sign bit 1 = negative. Overflow if two positives make negative or vice versa.</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="dl-mcq-done" /><label>I finished all digital/TOC MCQs</label></div>
+      <div class="mcq" data-id="dl-mcq1" data-answer="c">
+        <strong>1.</strong> NAND is
+        <div class="opts">
+          <label data-opt="a">A. AND then OR</label>
+          <label data-opt="b">B. XOR</label>
+          <label data-opt="c">C. AND then NOT (universal)</label>
+          <label data-opt="d">D. a flip-flop</label>
+        </div>
+        <div class="explain">Universal gate with NOR.</div>
+      </div>
+      <div class="mcq" data-id="dl-mcq2" data-answer="a">
+        <strong>2.</strong> Hex A5 is decimal
+        <div class="opts">
+          <label data-opt="a">A. 165</label>
+          <label data-opt="b">B. 105</label>
+          <label data-opt="c">C. 255</label>
+          <label data-opt="d">D. 75</label>
+        </div>
+        <div class="explain">10×16+5=165.</div>
+      </div>
+      <div class="mcq" data-id="dl-mcq3" data-answer="b">
+        <strong>3.</strong> A DFA has
+        <div class="opts">
+          <label data-opt="a">A. a stack</label>
+          <label data-opt="b">B. finite states, no extra memory</label>
+          <label data-opt="c">C. infinite tape always</label>
+          <label data-opt="d">D. SQL tables</label>
+        </div>
+        <div class="explain">PDA has stack; TM has tape.</div>
+      </div>
+      <div class="mcq" data-id="dl-mcq4" data-answer="d">
+        <strong>4.</strong> K-map groups must be
+        <div class="opts">
+          <label data-opt="a">A. size 3</label>
+          <label data-opt="b">B. size 7</label>
+          <label data-opt="c">C. any odd size</label>
+          <label data-opt="d">D. power of two (1,2,4,8…)</label>
+        </div>
+        <div class="explain">Adjacent in Gray code including wraparound.</div>
+      </div>
+      <div class="mcq" data-id="dl-mcq5" data-answer="c">
+        <strong>5.</strong> XOR output is 1 when
+        <div class="opts">
+          <label data-opt="a">A. inputs equal</label>
+          <label data-opt="b">B. both 1 only</label>
+          <label data-opt="c">C. inputs differ</label>
+          <label data-opt="d">D. always</label>
+        </div>
+        <div class="explain">Odd parity of inputs.</div>
+      </div>
+      <div class="mcq" data-id="dl-mcq6" data-answer="a">
+        <strong>6.</strong> 2's complement of 0001 0100 (8-bit) is
+        <div class="opts">
+          <label data-opt="a">A. 1110 1100</label>
+          <label data-opt="b">B. 0001 0100</label>
+          <label data-opt="c">C. 1111 1111</label>
+          <label data-opt="d">D. 1000 0000</label>
+        </div>
+        <div class="explain">Invert 1110 1011 +1 = 1110 1100.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="dl-w1" /><label>Simplify F(w,x,y,z)=Σ(0,4,5,6,12,14,15) by K-map. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Draw map, show groups, write SOP. Practice until groups are unambiguous.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="dl-w2" /><label>Construct DFA: every a in w is followed by at least two b's. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>State diagram + transition table + start/accept. Show dead state. Test strings: ε, bb, abb, ab, aa.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="dl-w3" /><label>Explain NAND as universal gate with two conversions. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>NOT = NAND tied inputs. AND = NAND then NOT. OR via De Morgan. Draw gates.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="dl-w4" /><label>Difference among D, JK, T flip-flops. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Characteristic tables. T = toggle; D = delay/copy; JK = no invalid SR, can toggle.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/digital.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

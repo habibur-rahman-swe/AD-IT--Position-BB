@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operating System · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="os-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Operating System</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="os-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label></span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <div class="todo-item"><input type="checkbox" data-id="os-t1" /><label>Process vs thread; PCB; states: new/ready/run/wait/term</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t2" /><label>CPU scheduling: FCFS, SJF, SRTF, Round Robin, priority — Gantt + waiting time</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t3" /><label>Paging: logical = page# + offset; physical = frame# + offset</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t4" /><label>Numerical: bits in logical/physical address from pages, page size, frames</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t5" /><label>Demand paging, page fault, replacement FIFO/LRU/Optimal</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t6" /><label>Thrashing: cause, CPU drop, working-set / PFF remedies</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t7" /><label>Deadlock: 4 Coffman conditions; banker's idea; prevention vs avoidance</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t8" /><label>Semaphore vs mutex; producer-consumer in 6 lines</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="os-t9" /><label>Write paging-bits 10-marker in 8 minutes</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>Paging address bits (2025 exact style)</h5>
+        <p>512 pages, page size 2 KB, 128 frames.</p>
+        <ul>
+          <li>Page size 2 KB = 2<sup>11</sup> → offset = 11 bits</li>
+          <li>512 pages = 2<sup>9</sup> → page number = 9 bits → logical = 9+11 = <strong>20 bits</strong></li>
+          <li>128 frames = 2<sup>7</sup> → frame# = 7 → physical = 7+11 = <strong>18 bits</strong></li>
+        </ul>
+        <p class="mb-0">Offset is identical in logical and physical. Never add page count to frame count.</p>
+      </div>
+      <div class="note">
+        <h5>Thrashing</h5>
+        <p>System spends time paging, not executing. Too much multiprogramming → working sets do not fit → page-fault storm → CPU idle waiting on disk → utilization falls.</p>
+        <p class="mb-0">Fix: reduce degree of multiprogramming, working-set model, page-fault frequency, more RAM.</p>
+      </div>
+      <div class="note">
+        <h5>Deadlock (Coffman)</h5>
+        <p>Mutual exclusion + hold-and-wait + no preemption + circular wait. Break any one to prevent. Avoidance: Banker's (safe state). Detection: wait-for graph / resource allocation graph.</p>
+      </div>
+      <div class="note">
+        <h5>RR waiting time</h5>
+        <p class="mb-0">Draw Gantt with quantum. Waiting = turnaround − burst. Average waiting is the usual 5–8 mark numerical inside a 10-marker.</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="os-mcq-done" /><label>I finished all OS MCQs on this page</label></div>
+      <div class="mcq" data-id="os-mcq1" data-answer="c">
+        <strong>1.</strong> Page offset bits for 4 KB pages are
+        <div class="opts">
+          <label data-opt="a">A. 4</label>
+          <label data-opt="b">B. 10</label>
+          <label data-opt="c">C. 12</label>
+          <label data-opt="d">D. 16</label>
+        </div>
+        <div class="explain">4 KB = 4096 = 2<sup>12</sup>.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq2" data-answer="b">
+        <strong>2.</strong> Thrashing is indicated by
+        <div class="opts">
+          <label data-opt="a">A. high CPU, low paging</label>
+          <label data-opt="b">B. high page-fault rate, low CPU utilization</label>
+          <label data-opt="c">C. zero context switches</label>
+          <label data-opt="d">D. no disk I/O</label>
+        </div>
+        <div class="explain">CPU waits on paging I/O.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq3" data-answer="a">
+        <strong>3.</strong> Which is not a Coffman condition?
+        <div class="opts">
+          <label data-opt="a">A. Aging</label>
+          <label data-opt="b">B. Circular wait</label>
+          <label data-opt="c">C. Hold and wait</label>
+          <label data-opt="d">D. Mutual exclusion</label>
+        </div>
+        <div class="explain">Aging fights starvation in scheduling, not deadlock.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq4" data-answer="d">
+        <strong>4.</strong> Round Robin is
+        <div class="opts">
+          <label data-opt="a">A. non-preemptive only</label>
+          <label data-opt="b">B. SJF with aging</label>
+          <label data-opt="c">C. used only for real-time hard deadlines</label>
+          <label data-opt="d">D. preemptive with time quantum</label>
+        </div>
+        <div class="explain">Preempt after quantum; FCFS within ready queue.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq5" data-answer="b">
+        <strong>5.</strong> A page fault means
+        <div class="opts">
+          <label data-opt="a">A. disk is full</label>
+          <label data-opt="b">B. needed page is not in memory</label>
+          <label data-opt="c">C. process finished</label>
+          <label data-opt="d">D. cache hit</label>
+        </div>
+        <div class="explain">OS loads the page from backing store.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq6" data-answer="c">
+        <strong>6.</strong> LRU replacement removes
+        <div class="opts">
+          <label data-opt="a">A. newest page</label>
+          <label data-opt="b">B. largest page</label>
+          <label data-opt="c">C. page unused for the longest time</label>
+          <label data-opt="d">D. random page always</label>
+        </div>
+        <div class="explain">Least Recently Used.</div>
+      </div>
+      <div class="mcq" data-id="os-mcq7" data-answer="a">
+        <strong>7.</strong> Threads of one process share
+        <div class="opts">
+          <label data-opt="a">A. address space</label>
+          <label data-opt="b">B. stack always fully</label>
+          <label data-opt="c">C. nothing</label>
+          <label data-opt="d">D. program counter only</label>
+        </div>
+        <div class="explain">Code/data/heap shared; each thread has its own stack and PC.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions</h2>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="os-w1" /><label>512 pages, 2 KB page, 128 frames. Bits in logical and physical address? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Offset 11, page# 9, logical 20; frame# 7, physical 18. Show powers of two.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="os-w2" /><label>Explain thrashing in demand paging and effect on CPU utilization. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Define → how it starts → CPU idle → throughput down → working set / reduce multiprogramming.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="os-w3" /><label>Four necessary conditions of deadlock with a small example. How to prevent? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Coffman list. Example: two processes, two locks. Prevention: no hold-and-wait or impose lock order (break circular wait).</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="os-w4" /><label>Compare paging and segmentation. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Paging: equal pages, no external fragmentation, internal frag. Segmentation: logical modules, external frag. Combined paged segmentation one paragraph.</p></div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="os-w5" /><label>RR quantum 2: P1=5, P2=3, P3=1. Draw Gantt, average waiting time. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box"><p>Order P1 P2 P3 P1 P2 P1. Compute completion, TAT, WT. Average WT ≈ 2.67 if arrival 0 (verify on paper).</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/os.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

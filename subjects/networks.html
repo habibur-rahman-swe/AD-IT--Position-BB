@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Computer Networks · SO (IT)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-scope="net-">
+  <header class="topbar py-3">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <a href="../index.html">← All subjects</a>
+      <div class="brand">Computer Networks</div>
+      <button class="btn btn-sm btn-outline-light" data-reset>Reset this subject</button>
+    </div>
+  </header>
+  <div class="sticky-progress py-2">
+    <div class="container wrap" data-progress="net-">
+      <div class="d-flex justify-content-between small mb-1"><span>This subject</span><span data-progress-label>0/0</span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+  </div>
+
+  <main class="container wrap py-4">
+    <ul class="nav nav-pills gap-2 mb-4">
+      <li><a class="nav-link active" href="#todo">Todos</a></li>
+      <li><a class="nav-link" href="#notes">Notes</a></li>
+      <li><a class="nav-link" href="#mcq">MCQ</a></li>
+      <li><a class="nav-link" href="#written">10-mark</a></li>
+    </ul>
+
+    <section id="todo" class="note">
+      <h2 class="h4">Guideline todos</h2>
+      <p class="small text-secondary">Tick only when you can solve a numerical without notes.</p>
+      <div class="todo-item"><input type="checkbox" data-id="net-t1" /><label>OSI 7 layers vs TCP/IP 4 layers — name protocols per layer (HTTP, TCP/UDP, IP, Ethernet)</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t2" /><label>IPv4 classful vs CIDR; private ranges 10/8, 172.16/12, 192.168/16</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t3" /><label>Subnetting drill: from IP/prefix get mask, block, network, broadcast, usable hosts</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t4" /><label>TCP vs UDP: connection, reliability, header, when DNS uses each</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t5" /><label>DNS resolution walkthrough (browser → resolver → root → TLD → authoritative)</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t6" /><label>Stop-and-Wait, Go-Back-N, Selective Repeat — window, ACK, inefficiency</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t7" /><label>Nyquist and Shannon capacity formulas; plug in numbers</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t8" /><label>Switching vs routing; collision/broadcast domain; ARP</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t9" /><label>Error detection: parity, CRC idea, checksum</label></div>
+      <div class="todo-item"><input type="checkbox" data-id="net-t10" /><label>Write one 10-mark subnetting answer in 8 minutes</label></div>
+    </section>
+
+    <section id="notes" class="mt-4">
+      <h2 class="h4 mb-3">Notes</h2>
+      <div class="note">
+        <h5>OSI vs TCP/IP</h5>
+        <p class="mb-1"><strong>OSI:</strong> Physical → Data link → Network → Transport → Session → Presentation → Application.</p>
+        <p class="mb-1"><strong>TCP/IP:</strong> Link → Internet → Transport → Application (session/presentation folded into application).</p>
+        <p class="mb-0">Exam trap: IP is network/internet layer; TCP/UDP transport; HTTP/DNS/SMTP application. Switch = L2, router = L3.</p>
+      </div>
+      <div class="note">
+        <h5>Subnetting (highest-yield numerical)</h5>
+        <p>Given <span class="formula">172.16.16.137/22</span></p>
+        <ul>
+          <li>Host bits = 32 − 22 = 10 → block = 2<sup>10</sup> = 1024</li>
+          <li>Mask = 255.255.252.0 (third octet: 256 − 4 = 252)</li>
+          <li>Network: third octet multiple of 4 → 172.16.16.0/22</li>
+          <li>Broadcast: 172.16.19.255</li>
+          <li>Usable hosts = 1024 − 2 = 1022 (first 172.16.16.1, last 172.16.19.254)</li>
+        </ul>
+        <p class="mb-0">Always write: prefix → host bits → mask → network (AND) → broadcast (host bits 1) → usable = 2<sup>h</sup>−2.</p>
+      </div>
+      <div class="note">
+        <h5>DNS uses UDP (then TCP)</h5>
+        <p>UDP: no handshake, small query/response, low latency. TCP: zone transfer, or when response &gt; 512/1232 bytes (truncation + retry).</p>
+        <p class="mb-0">Resolution: cache → recursive resolver → root → TLD (.com) → authoritative (companybd.com) → A/AAAA record → browser connects.</p>
+      </div>
+      <div class="note">
+        <h5>ARQ</h5>
+        <p><strong>Stop-and-Wait:</strong> send 1 frame, wait ACK. Simple, poor utilization on long fat pipes.</p>
+        <p><strong>Go-Back-N:</strong> window N; error → retransmit from lost frame onward.</p>
+        <p class="mb-0"><strong>Selective Repeat:</strong> retransmit only lost frames; receiver buffers. More efficient, more complex.</p>
+      </div>
+      <div class="note">
+        <h5>Capacity</h5>
+        <p><span class="formula">Nyquist: C = 2 B log<sub>2</sub> M</span> (noiseless, M signal levels)</p>
+        <p class="mb-0"><span class="formula">Shannon: C = B log<sub>2</sub>(1 + SNR)</span> — 2022 paper: B=3000 Hz, SNR=3162 → C ≈ 34,860 bps</p>
+      </div>
+    </section>
+
+    <section id="mcq" class="mt-4">
+      <h2 class="h4 mb-3">MCQ</h2>
+      <div class="todo-item mb-2"><input type="checkbox" data-id="net-mcq-done" /><label>I finished all network MCQs on this page</label></div>
+
+      <div class="mcq" data-id="net-mcq1" data-answer="b">
+        <strong>1.</strong> Which layer of the TCP/IP model contains IP?
+        <div class="opts">
+          <label data-opt="a">A. Application</label>
+          <label data-opt="b">B. Internet</label>
+          <label data-opt="c">C. Transport</label>
+          <label data-opt="d">D. Physical</label>
+        </div>
+        <div class="explain">IP addressing and routing live at the Internet (network) layer.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq2" data-answer="c">
+        <strong>2.</strong> For 192.168.5.50/27, usable hosts per subnet are
+        <div class="opts">
+          <label data-opt="a">A. 32</label>
+          <label data-opt="b">B. 64</label>
+          <label data-opt="c">C. 30</label>
+          <label data-opt="d">D. 14</label>
+        </div>
+        <div class="explain">Host bits = 5 → 2<sup>5</sup>−2 = 30.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq3" data-answer="a">
+        <strong>3.</strong> DNS queries normally use
+        <div class="opts">
+          <label data-opt="a">A. UDP/53</label>
+          <label data-opt="b">B. TCP/80</label>
+          <label data-opt="c">C. ICMP</label>
+          <label data-opt="d">D. UDP/67</label>
+        </div>
+        <div class="explain">Port 53; UDP for typical queries. 67 is DHCP.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq4" data-answer="d">
+        <strong>4.</strong> Stop-and-Wait ARQ sends the next frame
+        <div class="opts">
+          <label data-opt="a">A. immediately in a pipeline</label>
+          <label data-opt="b">B. after a timeout only</label>
+          <label data-opt="c">C. after NACK only</label>
+          <label data-opt="d">D. after ACK (or timeout/retransmit)</label>
+        </div>
+        <div class="explain">One outstanding frame; ACK advances, timeout retransmits.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq5" data-answer="b">
+        <strong>5.</strong> A router mainly makes decisions using
+        <div class="opts">
+          <label data-opt="a">A. MAC address</label>
+          <label data-opt="b">B. IP address</label>
+          <label data-opt="c">C. Port number only</label>
+          <label data-opt="d">D. URL</label>
+        </div>
+        <div class="explain">L3 forwarding uses destination IP.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq6" data-answer="c">
+        <strong>6.</strong> Shannon capacity increases if
+        <div class="opts">
+          <label data-opt="a">A. noise rises, bandwidth falls</label>
+          <label data-opt="b">B. SNR is zero</label>
+          <label data-opt="c">C. bandwidth or SNR rises</label>
+          <label data-opt="d">D. frequency is halved always</label>
+        </div>
+        <div class="explain">C = B log2(1+SNR).</div>
+      </div>
+      <div class="mcq" data-id="net-mcq7" data-answer="a">
+        <strong>7.</strong> 10.0.0.0/8 is
+        <div class="opts">
+          <label data-opt="a">A. private IPv4</label>
+          <label data-opt="b">B. multicast</label>
+          <label data-opt="c">C. loopback</label>
+          <label data-opt="d">D. APIPA</label>
+        </div>
+        <div class="explain">RFC1918. Loopback is 127/8; APIPA 169.254/16.</div>
+      </div>
+      <div class="mcq" data-id="net-mcq8" data-answer="b">
+        <strong>8.</strong> Go-Back-N after a lost frame
+        <div class="opts">
+          <label data-opt="a">A. retransmits only that frame</label>
+          <label data-opt="b">B. retransmits that frame and all later ones in the window</label>
+          <label data-opt="c">C. ignores ACK</label>
+          <label data-opt="d">D. switches to UDP</label>
+        </div>
+        <div class="explain">GBN discards out-of-order at receiver and sender rolls back.</div>
+      </div>
+    </section>
+
+    <section id="written" class="mt-4">
+      <h2 class="h4 mb-3">10-mark questions (write on paper first)</h2>
+
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="net-w1" /><label><span class="chip">Past style</span> Using 172.16.16.137/22 find: mask, block size, network, broadcast, valid hosts. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box">
+          <p>/22 → 10 host bits → 1024 block. Mask 255.255.252.0. Network 172.16.16.0. Broadcast 172.16.19.255. Usable 1022 (16.1–19.254). Show binary AND.</p>
+        </div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="net-w2" /><label>Why does DNS mainly use UDP not TCP? Describe resolution when a user opens www.companybd.com. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box">
+          <p>UDP: speed, small packets, no handshake. TCP for AXFR/large answers. Then 8-step cache/resolver/root/TLD/auth/IP/connect. Mention port 53.</p>
+        </div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="net-w3" /><label>How is Stop-and-Wait ARQ used for reliable transfer? (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box">
+          <p>Define ARQ. Draw: send frame → wait ACK/NACK/timeout → retransmit. Sequence bit 0/1. Utilization = (Tframe)/(Tframe+2Tprop). Contrast GBN/SR in 3 lines.</p>
+        </div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="net-w4" /><label>Telephone line B=3000 Hz, SNR=3162. Find Shannon capacity. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box">
+          <p>C=B log2(1+SNR)=3000 log2(3163). log2(3163)≈11.63. C≈34,890 bps. Write formula first, then substitute.</p>
+        </div>
+      </div>
+      <div class="written">
+        <div class="todo-item"><input type="checkbox" data-id="net-w5" /><label>Compare OSI and TCP/IP with protocols at each layer. (10)</label></div>
+        <button class="btn btn-sm btn-outline-dark mt-2" data-toggle-answer>Show answer outline</button>
+        <div class="answer-box">
+          <p>Table of 7 vs 4 layers. Map HTTP-TCP-IP-Ethernet. One paragraph on why OSI is a model and TCP/IP is the deployed stack.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/store.js"></script>
+  <script src="../js/banks/networks.js"></script>
+  <script src="../js/render-bank.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

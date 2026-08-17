@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SO (IT) Grade-9 · Local Study Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-scope="">
+  <header class="topbar py-3 mb-4">
+    <div class="container wrap d-flex justify-content-between align-items-center">
+      <div>
+        <div class="brand">Senior Officer (IT) · Grade-9</div>
+        <div class="sub">BSCS combined bank exam · local tracker (Bangla / English / GK excluded)</div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-light" data-export>Export progress</button>
+        <label class="btn btn-sm btn-outline-light mb-0">
+          Import
+          <input type="file" accept="application/json" data-import hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container wrap pb-5">
+    <section class="hero p-4 p-md-5 mb-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h1 class="h2 mb-3">Subject-wise exam desk</h1>
+          <p class="mb-2">Pattern: <strong>MCQ 100 (IT 60)</strong> + <strong>Written 200 (IT 150)</strong>. This desk now has <strong>easy + medium + hard</strong> banks (~450 MCQs and ~160 written/drills). Bangla, English, and GK stay with you.</p>
+            <p class="mb-0 text-secondary">Ticks, MCQ answers, and written checkboxes are saved in this browser. Refresh will not wipe them. Use Export if you change PC or browser.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="note mb-0">
+            <h5>How to use each subject</h5>
+            <ol class="mb-0">
+              <li>Clear the <strong>todo list</strong> in order.</li>
+              <li>Read the <strong>notes</strong> (formulas + exam traps).</li>
+              <li>Do the <strong>MCQs</strong> without peeking.</li>
+              <li>Write the <strong>10-mark questions</strong> on paper, then open the outline.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/question-bank.html">
+          <div class="code">00 · 1000 unique MCQs</div>
+          <h3 class="h5 mt-2">Question Bank</h3>
+          <p class="small text-secondary mb-3">New mixed set — not copied from subject pages</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="qb-" data-total="1000">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/networks.html">
+          <div class="code">01 · 25–30 written marks</div>
+          <h3 class="h5 mt-2">Computer Networks</h3>
+          <p class="small text-secondary mb-3">Subnetting, DNS/UDP, ARQ, OSI, Shannon</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="net-" data-total="80">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/os.html">
+          <div class="code">02 · 20–25 written marks</div>
+          <h3 class="h5 mt-2">Operating System</h3>
+          <p class="small text-secondary mb-3">Paging bits, thrashing, process, deadlock</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="os-" data-total="77">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/dbms.html">
+          <div class="code">03 · 20–25 written marks</div>
+          <h3 class="h5 mt-2">DBMS &amp; SQL</h3>
+          <p class="small text-secondary mb-3">ACID, ER, GROUP BY / HAVING, keys</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="db-" data-total="76">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/programming.html">
+          <div class="code">04 · 20 written marks</div>
+          <h3 class="h5 mt-2">Programming &amp; OOP</h3>
+          <p class="small text-secondary mb-3">C loops, recursion, BankAccount class</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="pg-" data-total="63">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/dsa.html">
+          <div class="code">05 · 20–30 written marks</div>
+          <h3 class="h5 mt-2">DSA &amp; Algorithms</h3>
+          <p class="small text-secondary mb-3">Complexity, Quick Sort, graphs, trees</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="dsa-" data-total="77">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/coa.html">
+          <div class="code">06 · 10–20 written marks</div>
+          <h3 class="h5 mt-2">COA &amp; Microprocessor</h3>
+          <p class="small text-secondary mb-3">8086 addressing, disk capacity, cache</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="coa-" data-total="61">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/security.html">
+          <div class="code">07 · 10 written marks</div>
+          <h3 class="h5 mt-2">Information Security</h3>
+          <p class="small text-secondary mb-3">SQLi, session hijack, CIA, crypto basics</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="sec-" data-total="61">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/web.html">
+          <div class="code">08 · 10 written marks</div>
+          <h3 class="h5 mt-2">Web Technology</h3>
+          <p class="small text-secondary mb-3">HTTP, caching, SOAP vs REST</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="web-" data-total="53">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/digital.html">
+          <div class="code">09 · 10 written marks</div>
+          <h3 class="h5 mt-2">Digital Logic &amp; TOC</h3>
+          <p class="small text-secondary mb-3">K-map, DFA, number systems</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="dl-" data-total="60">0%</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="subject-card" href="subjects/mathematics.html">
+          <div class="code">10 · MCQ 10 marks</div>
+          <h3 class="h5 mt-2">General Mathematics</h3>
+          <p class="small text-secondary mb-3">SSC: %, ratio, SI/CI, time-work</p>
+          <div class="progress mb-2"><div class="progress-bar"></div></div>
+          <span data-subject-progress="math-" data-total="72">0%</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-note mt-4 mb-0">Open <code>index.html</code> in Chrome/Edge. Do not use a private window if you want ticks to persist. Data never leaves this PC.</p>
+  </main>
+  <script src="js/store.js"></script>
+  <script src="js/progress.js"></script>
+</body>
+</html>
